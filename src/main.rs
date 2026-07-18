@@ -69,6 +69,7 @@ fn main() {
     let (p1, p2, p3, p4, p5) = polygons();
 
     draw_polygon(&mut framebuffer, &p1, Color::YELLOW, WHITE);
+    draw_polygon(&mut framebuffer, &p2, Color::BLUE, WHITE);
 
     framebuffer.render_to_file("out.bmp");
     framebuffer.render_to_file("out.png");
