@@ -68,7 +68,9 @@ fn main() {
     framebuffer.clear();
     let (p1, p2, p3, p4, p5) = polygons();
 
-    draw_polygon(&mut framebuffer, &p3, Color::RED, WHITE);
+    draw_polygon(&mut framebuffer, &p4, Color::GREEN, WHITE);
+    // El polígono 5 se pinta de negro para funcionar como agujero del 4.
+    draw_polygon(&mut framebuffer, &p5, Color::BLACK, WHITE);
 
     framebuffer.render_to_file("out.bmp");
     framebuffer.render_to_file("out.png");
