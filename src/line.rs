@@ -1,25 +1,44 @@
-use crate::framebuffer::Framebuffer;
-use raylib::prelude::*;
+// line.rs
 
-pub fn line(framebuffer: &mut Framebuffer, start: Vector2, end: Vector2) {
-    let (mut x0, mut y0) = (start.x as i32, start.y as i32);
-    let (x1, y1) = (end.x as i32, end.y as i32);
-    let (dx, dy) = ((x1 - x0).abs(), (y1 - y0).abs());
-    let (sx, sy) = (if x0 < x1 { 1 } else { -1 }, if y0 < y1 { 1 } else { -1 });
-    let mut error = dx - dy;
+use raylib::prelude::*;
+use crate::framebuffer::Framebuffer;
+
+pub fn line(
+    framebuffer: &mut Framebuffer,
+    start: Vector2,
+    end: Vector2,
+) {
+    // dibujen su linea usando un algoritmo como bresenham
+
+    let mut x0 = start.x as i32;
+    let mut y0 = start.y as i32;
+    let x1 = end.x as i32;
+    let y1 = end.y as i32;
+
+    let dx = (x1 - x0).abs();
+    let dy = (y1 - y0).abs();
+
+    let sx = if x0 < x1 { 1 } else { -1 };
+    let sy = if y0 < y1 { 1 } else { -1 };
+
+    let mut err = dx - dy;
 
     loop {
-        framebuffer.set_pixel(x0, y0);
+        framebuffer.set_pixel(x0 as u32, y0 as u32);
+
         if x0 == x1 && y0 == y1 {
             break;
         }
-        let twice_error = 2 * error;
-        if twice_error > -dy {
-            error -= dy;
+
+        let e2 = 2 * err;
+
+        if e2 > -dy {
+            err -= dy;
             x0 += sx;
         }
-        if twice_error < dx {
-            error += dx;
+
+        if e2 < dx {
+            err += dx;
             y0 += sy;
         }
     }
