@@ -30,7 +30,9 @@ pub fn fill_polygon(framebuffer: &mut Framebuffer, points: &[Vector2]) {
             let left = pair[0].ceil() as i32;
             let right = pair[1].floor() as i32;
             for x in left..=right {
-                framebuffer.set_pixel(x, y);
+                if x >= 0 && y >= 0 {
+                    framebuffer.set_pixel(x as u32, y as u32);
+                }
             }
         }
     }
