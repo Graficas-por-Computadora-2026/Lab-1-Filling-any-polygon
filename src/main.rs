@@ -70,6 +70,7 @@ fn main() {
 
     draw_polygon(&mut framebuffer, &p1, Color::YELLOW, WHITE);
     draw_polygon(&mut framebuffer, &p2, Color::BLUE, WHITE);
+    draw_polygon(&mut framebuffer, &p3, Color::RED, WHITE);
 
     framebuffer.render_to_file("out.bmp");
     framebuffer.render_to_file("out.png");
